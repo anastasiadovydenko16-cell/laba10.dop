@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мой список дел</title>
+  <style>
+    :root {
+      --paper: #f3f1ec;
+      --white: #ffffff;
+      --ink: #0e0e10;
+      --muted: #55524c;
+      --wine: #6b1420;
+      --wine-hover: #8a1c2b;
+      --line: rgba(14, 14, 16, 0.22);
+      --error: #c62828;
+      --ok-bg: #edf7f0;
+      --ok-border: #2f9e5b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.5;
+      padding: 32px 16px 56px;
+    }
+
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      display: grid;
+      gap: 28px;
+    }
+
+    .page-head {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 24px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .card h2 {
+      font-size: 20px;
+      letter-spacing: -0.01em;
+    }
+
+    .todo-list {
+      list-style: none;
+      border: 1px solid var(--line);
+    }
+
+    .todo-list li {
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(14, 14, 16, 0.12);
+      transition: background-color 0.25s ease;
+    }
+
+    .todo-list li:last-child {
+      border-bottom: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: fit-content;
+      padding: 12px 20px;
+      background: var(--wine);
+      color: var(--white);
+      border: 1px solid var(--wine);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn:hover {
+      background: var(--wine-hover);
+      border-color: var(--wine-hover);
+    }
+
+    .form {
+      display: grid;
+      gap: 16px;
+      max-width: 460px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .field label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .field input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 2px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .field input:focus {
+      border-color: var(--ink);
+      background: var(--white);
+    }
+
+    .field input.input-error {
+      border-color: var(--error);
+      background: #fff5f5;
+    }
+
+    .greeting {
+      display: none;
+      padding: 14px 16px;
+      background: var(--ok-bg);
+      border-left: 3px solid var(--ok-border);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="page-head">
+      <h1 id="page-title">Мой список дел</h1>
+    </header>
+
+    <section class="card" aria-labelledby="task1-heading">
+      <h2 id="task1-heading">Список дел</h2>
+
+      <ul id="todo-list" class="todo-list">
+        <li>Сверстать макет главной страницы</li>
+        <li>Настроить адаптивную сетку</li>
+        <li>Добавить форму обратной связи</li>
+        <li>Проверить работу скриптов в консоли</li>
+      </ul>
+
+      <button type="button" id="apply-task1" class="btn">Обновить список</button>
+    </section>
+
+    <section class="card" aria-labelledby="task2-heading">
+      <h2 id="task2-heading">Форма</h2>
+
+      <form id="user-form" class="form" novalidate>
+        <div class="field">
+          <label for="user-name">Имя</label>
+          <input type="text" id="user-name" name="name" placeholder="Введите имя" autocomplete="name">
+        </div>
+
+        <div class="field">
+          <label for="user-password">Пароль</label>
+          <input type="password" id="user-password" name="password" placeholder="Введите пароль" autocomplete="current-password">
+        </div>
+
+        <button type="submit" class="btn">Отправить</button>
+      </form>
+
+      <div id="greeting-box" class="greeting" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>
+    $(document).ready(function () {
+      // Задание 1
+      $('#apply-task1').on('click', function () {
+        // 1. Изменить текст заголовка страницы
+        const newTitle = 'Список дел обновлён';
+        $('#page-title').text(newTitle);
+        document.title = newTitle;
+
+        // 3. Добавить в конец списка новый пункт «Изучить jQuery»
+        $('#todo-list').append('<li>Изучить jQuery</li>');
+
+        // 2. Покрасить все чётные элементы в серый цвет, а нечётные — в белый
+        $('#todo-list li:nth-child(even)').css('background-color', '#dcd9d0');
+        $('#todo-list li:nth-child(odd)').css('background-color', '#ffffff');
+      });
+
+      // Задание 2
+      const $nameInput = $('#user-name');
+      const $greetingBox = $('#greeting-box');
+
+      // Проверка поля «Имя» при потере фокуса (blur)
+      $nameInput.on('blur', function () {
+        if ($.trim($(this).val()) === '') {
+          $(this).addClass('input-error');
+        } else {
+          $(this).removeClass('input-error');
+        }
+      });
+
+      $nameInput.on('input', function () {
+        if ($.trim($(this).val()) !== '') {
+          $(this).removeClass('input-error');
+        }
+      });
+
+      // Вывод приветствия без перезагрузки страницы
+      $('#user-form').on('submit', function (event) {
+        event.preventDefault();
+
+        const name = $.trim($nameInput.val());
+        if (name === '') {
+          $nameInput.addClass('input-error').focus();
+          $greetingBox.hide();
+          return;
+        }
+
+        $nameInput.removeClass('input-error');
+        $greetingBox.text('Привет, ' + name + '!').stop(true, true).fadeIn(200);
+      });
+    });
+  </script>
+</body>
+</html>
