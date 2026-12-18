@@ -192,26 +192,25 @@
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script>
     $(document).ready(function () {
-      // Задание 1
+      
       $('#apply-task1').on('click', function () {
-        // 1. Изменить текст заголовка страницы
         const newTitle = 'Список дел обновлён';
         $('#page-title').text(newTitle);
         document.title = newTitle;
 
-        // 3. Добавить в конец списка новый пункт «Изучить jQuery»
+        
         $('#todo-list').append('<li>Изучить jQuery</li>');
 
-        // 2. Покрасить все чётные элементы в серый цвет, а нечётные — в белый
+       
         $('#todo-list li:nth-child(even)').css('background-color', '#dcd9d0');
         $('#todo-list li:nth-child(odd)').css('background-color', '#ffffff');
       });
 
-      // Задание 2
+     
       const $nameInput = $('#user-name');
       const $greetingBox = $('#greeting-box');
 
-      // Проверка поля «Имя» при потере фокуса (blur)
+     
       $nameInput.on('blur', function () {
         if ($.trim($(this).val()) === '') {
           $(this).addClass('input-error');
@@ -226,7 +225,7 @@
         }
       });
 
-      // Вывод приветствия без перезагрузки страницы
+      
       $('#user-form').on('submit', function (event) {
         event.preventDefault();
 
